@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rainbow TV</title>
+    <meta name="description" content="Watch Live TV, Movies, Series, Serials, Shows and much more on Rainbow TV." />
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --card: #121419;
+        --text: #e8eaed;
+        --muted: #a6adbb;
+        --accent: #4f46e5;
+        --accent-2: #22c55e;
+        --ring: rgba(79, 70, 229, 0.3);
+        --radius: 14px;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(1200px 700px at 10% -10%, rgba(79,70,229,.15), transparent 60%),
+                    radial-gradient(1200px 700px at 110% 10%, rgba(34,197,94,.08), transparent 60%),
+                    var(--bg);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: min(1100px, 92vw);
+        margin-inline: auto;
+        padding: 24px 0 64px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(10px);
+        background: color-mix(in oklab, var(--bg), transparent 40%);
+        border-bottom: 1px solid color-mix(in oklab, var(--card), white 10%);
+        z-index: 10;
+      }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+      .brand { font-weight: 700; letter-spacing: .2px; }
+      .brand a { color: var(--text); text-decoration: none; }
+      .links { display: flex; gap: 16px; }
+      .links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+      .links a:hover { color: var(--text); }
+
+      .hero { display: grid; gap: 18px; padding: 56px 0 32px; }
+      .hero h1 { font-size: clamp(1.8rem, 3vw + 1rem, 3rem); line-height: 1.1; margin: 0; }
+      .hero p { color: var(--muted); margin: 0; max-width: 60ch; }
+
+      .actions { display: flex; gap: 12px; margin-top: 14px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        gap: 10px; padding: 12px 18px; border-radius: var(--radius);
+        border: 1px solid color-mix(in oklab, var(--card), white 10%);
+        background: linear-gradient(180deg, color-mix(in oklab, var(--card), white 8%), var(--card));
+        color: var(--text); text-decoration: none; font-weight: 600;
+        box-shadow: 0 0 0 0 var(--ring);
+        transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+      }
+      .btn:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--card), white 20%); }
+      .btn:focus-visible { outline: none; box-shadow: 0 0 0 8px var(--ring); }
+      .btn.primary { background: linear-gradient(180deg, color-mix(in oklab, var(--accent), white 10%), var(--accent)); border-color: color-mix(in oklab, var(--accent), black 15%); }
+
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 28px; }
+      .card {
+        background: linear-gradient(180deg, color-mix(in oklab, var(--card), white 6%), var(--card));
+        border: 1px solid color-mix(in oklab, var(--card), white 10%);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+      .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+      .card p { margin: 0; color: var(--muted); }
+
+      section { margin-top: 48px; }
+      section h2 { margin: 0 0 12px; font-size: 1.4rem; }
+
+      .contact {
+        display: grid; gap: 12px;
+        background: linear-gradient(180deg, color-mix(in oklab, var(--card), white 4%), var(--card));
+        border: 1px dashed color-mix(in oklab, var(--card), white 20%);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+      .contact a { color: var(--text); }
+      .address { white-space: pre-line; color: var(--muted); }
+
+      footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid color-mix(in oklab, var(--card), white 10%); color: var(--muted); font-size: .95rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand"><a href="#">MySite</a></div>
+        <nav class="links">
+          <a href="#features">Features</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Clean. Simple. Ready to ship.</h1>
+        <p>A minimal HTML starter with accessible colors, responsive layout, and zero dependencies. Tweak the copy, drop in your content, and publish.</p>
+        <div class="actions">
+          <a class="btn primary" href="#">Get Started</a>
+          <a class="btn" href="#features">Learn More</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Features</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Responsive</h3>
+            <p>Looks great on mobile, tablet, and desktop without extra work.</p>
+          </article>
+          <article class="card">
+            <h3>Accessible</h3>
+            <p>Readable contrast and focus styles out of the box.</p>
+          </article>
+          <article class="card">
+            <h3>Lightweight</h3>
+            <p>Pure HTML & CSS—no frameworks required.</p>
+          </article>
+          <article class="card">
+            <h3>Customizable</h3>
+            <p>Edit colors, radius, and layout via CSS variables.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <div>
+          © <span id="year"></span> RainbowTV. All rights reserved.
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      // Update year automatically
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
